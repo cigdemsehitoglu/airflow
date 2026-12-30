@@ -32,7 +32,23 @@ if TYPE_CHECKING:
 
 class SparkKubernetesSensor(BaseSensorOperator):
     """
-    Checks sparkApplication object in kubernetes cluster.
+    Checks a SparkApplication object in a Kubernetes cluster.
+
+    This sensor polls through :class:`~airflow.sensors.base.BaseSensorOperator`.
+    It does not implement trigger-based deferral, so ``deferrable=True`` is not
+    supported. For long-running Spark applications, set ``mode="reschedule"``
+    to release the worker slot between polls. This is rescheduling, not
+    deferrable execution.
+
+    .. code-block:: python
+
+        SparkKubernetesSensor(
+            task_id="wait_for_spark",
+            application_name="spark-pi",
+            mode="reschedule",
+            poke_interval=60,
+            timeout=3600,
+        )
 
     .. seealso::
         For more detail about Spark Application Object have a look at the reference:
